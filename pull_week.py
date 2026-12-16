@@ -393,12 +393,12 @@ def involves_dakota(event: dict) -> bool:
     return False
 
 
-def scoreboard(kind: str, year: int, week: int, extra: str = "") -> dict:
+def scoreboard(kind: str, year: int, week: int, extra: str = "", seasontype: int = 2) -> dict:
     if kind == "cfb":
         base = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"
     else:
         base = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
-    url = f"{base}?week={week}&seasontype=2&dates={year}&limit=300{extra}"
+    url = f"{base}?week={week}&seasontype={seasontype}&dates={year}&limit=300{extra}"
     return get(url)
 
 
@@ -432,11 +432,6 @@ def calendar_week(kind: str, year: int, today: date) -> int:
                 entries.extend(block.get("entries") or [])
             continue
         entries.extend(block.get("entries") or [])
-    if kind == "cfb":
-        for block in cal:
-            if isinstance(block, dict) and block.get("label") == "Regular Season":
-                entries = block.get("entries") or []
-                break
     if kind == "nfl":
         for block in cal:
             if isinstance(block, dict) and "Regular" in str(block.get("label", "")):
@@ -476,6 +471,85 @@ def calendar_week(kind: str, year: int, today: date) -> int:
     return upcoming or 1
 
 
+def cfb_slot(year: int, today: date) -> tuple[int, int]:
+    """Regular-season week, or bowls once the regular season has ended.
+
+    ESPN postseason is seasontype 3 / week 1 (Bowls); week 999 is the CFP
+    subset of the same games. Falling through to week 1 loads August, so we
+    must never do that once bowls are the next CFB window.
+
+    Rule: if the board date is on/after the postseason (bowls) start, or the
+    regular-season calendar has already ended, return bowls (3, 1). Otherwise
+    return the regular-season week that contains the board date.
+    """
+    data = scoreboard("cfb", year, 1)
+    leagues = data.get("leagues") or []
+    cal = (leagues[0].get("calendar") if leagues else None) or []
+    target = board_date(today)
+
+    regular: list[tuple[date, int]] = []
+    regular_end: date | None = None
+    post_start: date | None = None
+    post_week = 1
+
+    def parse_day(raw) -> date | None:
+        if not raw:
+            return None
+        try:
+            return datetime.fromisoformat(raw.replace("Z", "+00:00")).date()
+        except (TypeError, ValueError):
+            return None
+
+    for block in cal:
+        if not isinstance(block, dict):
+            continue
+        label = str(block.get("label") or "")
+        if "Off" in label:
+            continue
+        try:
+            season_type = int(block.get("value") or 2)
+        except (TypeError, ValueError):
+            season_type = 2
+        is_post = season_type == 3 or "Post" in label
+        for entry in block.get("entries") or []:
+            start = parse_day(entry.get("startDate"))
+            end = parse_day(entry.get("endDate"))
+            if start is None or end is None:
+                continue
+            try:
+                num = int(entry.get("value") or 0)
+            except (TypeError, ValueError):
+                continue
+            if num <= 0 or num >= 900:
+                continue
+            if is_post:
+                # Bowls is the first (lowest-week) postseason window.
+                if post_start is None or start < post_start:
+                    post_start = start
+                    post_week = num
+            else:
+                if regular_end is None or end > regular_end:
+                    regular_end = end
+                if start <= target <= end:
+                    regular.append((start, num))
+
+    # Bowls once the regular season is over (today or board date past its end,
+    # or already inside the postseason window). This is the fix: never fall
+    # through to week 1 (August) after the regular calendar ends.
+    if post_start is not None:
+        if target >= post_start:
+            return 3, post_week
+        if regular_end is not None and target > regular_end:
+            return 3, post_week
+    if regular:
+        regular.sort()
+        return 2, regular[-1][1]
+    if post_start is not None and regular_end is not None and target > regular_end:
+        return 3, post_week
+    # Pre-season or no usable data: stay on the first regular week.
+    return 2, 1
+
+
 def merge_stamps(games: list[dict], old: list[dict]) -> None:
     prev = {g["id"]: g for g in old}
     for g in games:
@@ -506,23 +580,27 @@ def main() -> int:
     p.add_argument("--week", type=int, help="Set both CFB and NFL week")
     args = p.parse_args()
     year = args.year
+    cfb_type = 2
     if args.week:
         cfb_week = nfl_week = args.week
     else:
-        cfb_week = args.cfb_week or calendar_week("cfb", year, today)
+        if args.cfb_week:
+            cfb_type, cfb_week = 2, args.cfb_week
+        else:
+            cfb_type, cfb_week = cfb_slot(year, today)
         nfl_week = args.nfl_week or calendar_week("nfl", year, today)
 
     index = load_team_ids()
     games: list[dict] = []
     seen: set[str] = set()
 
-    fbs = scoreboard("cfb", year, cfb_week, "&groups=80")
-    fcs = scoreboard("cfb", year, cfb_week, "&groups=81")
+    fbs = scoreboard("cfb", year, cfb_week, "&groups=80", cfb_type)
+    fcs = scoreboard("cfb", year, cfb_week, "&groups=81", cfb_type)
     nfl = scoreboard("nfl", year, nfl_week)
 
     for event in fbs.get("events") or []:
         row = parse_event(event, "cfb", index)
-        if row and row["id"] not in seen:
+        if row and row["id"] not in seen and not (row["away"] in {"tba", "tbd"} and row["home"] in {"tba", "tbd"}):
             seen.add(row["id"])
             games.append(row)
     for event in fcs.get("events") or []:
@@ -551,7 +629,8 @@ def main() -> int:
             if tid and tid not in known and tid not in missing:
                 missing.append(tid)
 
-    note = f"CFB week {cfb_week} / NFL week {nfl_week} / ESPN"
+    cfb_label = "bowls" if cfb_type == 3 else f"week {cfb_week}"
+    note = f"CFB {cfb_label} / NFL week {nfl_week} / ESPN"
     payload = {
         "note": note,
         "year": year,
