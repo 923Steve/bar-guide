@@ -616,6 +616,12 @@ def main() -> int:
             seen.add(row["id"])
             games.append(row)
 
+    # Bowls is one big "week 1" bucket spanning the whole postseason, so it
+    # re-loads already-finished games every pull. Drop any CFB game whose date
+    # is before today, leaving a rolling "today + upcoming" window.
+    today_iso = today.isoformat()
+    games = [g for g in games if not (g.get("league") == "cfb" and g.get("date", "") < today_iso)]
+
     old = load_old()
     merge_stamps(games, old)
     keep = [g for g in old if g.get("league") not in {"cfb", "nfl"}]

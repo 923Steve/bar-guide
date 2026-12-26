@@ -3,7 +3,7 @@
   "year": 2026,
   "cfbWeek": 1,
   "nflWeek": 16,
-  "pulled": "2026-12-22T13:15Z",
+  "pulled": "2026-12-26T15:39Z",
   "games": [
     {
       "id": "2026-11-06-nascar-truck-miami",
@@ -17,162 +17,6 @@
       "league": "nascar",
       "series": "truck",
       "name": "Miami",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-15-kennesaw-state-tulsa",
-      "date": "2026-12-15",
-      "et": "17:30",
-      "away": "kennesaw-state",
-      "home": "tulsa",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Montgomery",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-15-buffalo-north-texas",
-      "date": "2026-12-15",
-      "et": "21:00",
-      "away": "buffalo",
-      "home": "north-texas",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Frisco",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-16-south-alabama-fresno-state",
-      "date": "2026-12-16",
-      "et": "19:30",
-      "away": "south-alabama",
-      "home": "fresno-state",
-      "network": "CBSSN",
-      "site": "vs",
-      "place": "San Juan",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-18-uconn-fau",
-      "date": "2026-12-18",
-      "et": "11:00",
-      "away": "uconn",
-      "home": "fau",
-      "network": "ESPNU",
-      "site": "at",
-      "place": null,
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-18-cincinnati-alabama",
-      "date": "2026-12-18",
-      "et": "14:30",
-      "away": "cincinnati",
-      "home": "alabama",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Tampa",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-18-indiana-byu",
-      "date": "2026-12-18",
-      "et": "20:00",
-      "away": "indiana",
-      "home": "byu",
-      "network": "ESPN",
-      "site": "at",
-      "place": null,
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-19-iowa-tennessee",
-      "date": "2026-12-19",
-      "et": "12:00",
-      "away": "iowa",
-      "home": "tennessee",
-      "network": "ESPN",
-      "site": "at",
-      "place": null,
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-19-boise-state-texas",
-      "date": "2026-12-19",
-      "et": "15:30",
-      "away": "boise-state",
-      "home": "texas",
-      "network": "TNT",
-      "site": "at",
-      "place": null,
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-19-south-dakota-south-dakota-state",
-      "date": "2026-12-19",
-      "et": "16:00",
-      "away": "south-dakota",
-      "home": "south-dakota-state",
-      "network": "ABC",
-      "site": "at",
-      "place": null,
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-19-texas-tech-miami",
-      "date": "2026-12-19",
-      "et": "19:30",
-      "away": "texas-tech",
-      "home": "miami",
-      "network": "TNT",
-      "site": "at",
-      "place": null,
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-21-app-state-middle-tennessee",
-      "date": "2026-12-21",
-      "et": "11:00",
-      "away": "app-state",
-      "home": "middle-tennessee",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Conway",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-21-western-michigan-texas-state",
-      "date": "2026-12-21",
-      "et": "14:30",
-      "away": "western-michigan",
-      "home": "texas-state",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Boise",
-      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -277,19 +121,6 @@
       "site": "at",
       "place": null,
       "league": "cbb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-22-delaware-miami-oh",
-      "date": "2026-12-22",
-      "et": "13:30",
-      "away": "delaware",
-      "home": "miami-oh",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Bayamon",
-      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -472,19 +303,6 @@
       "site": "at",
       "place": null,
       "league": "cbb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-22-toledo-georgia-southern",
-      "date": "2026-12-22",
-      "et": "17:00",
-      "away": "toledo",
-      "home": "georgia-southern",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Orlando",
-      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -944,19 +762,6 @@
       "ticketChannel": null
     },
     {
-      "id": "2026-12-22-arizona-state-washington",
-      "date": "2026-12-22",
-      "et": "20:30",
-      "away": "arizona-state",
-      "home": "washington",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Shreveport",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
       "id": "2026-12-22-crowley-ridge-arkansas-state",
       "date": "2026-12-22",
       "et": "20:30",
@@ -1113,19 +918,6 @@
       "ticketChannel": null
     },
     {
-      "id": "2026-12-23-louisiana-jacksonville-state",
-      "date": "2026-12-23",
-      "et": "14:00",
-      "away": "louisiana",
-      "home": "jacksonville-state",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "New Orleans",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
       "id": "2026-12-23-ohio-robert-morris",
       "date": "2026-12-23",
       "et": "14:00",
@@ -1165,19 +957,6 @@
       "ticketChannel": null
     },
     {
-      "id": "2026-12-23-utsa-air-force",
-      "date": "2026-12-23",
-      "et": "17:30",
-      "away": "utsa",
-      "home": "air-force",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Fort Worth",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
       "id": "2026-12-23-santa-clara-oregon-state",
       "date": "2026-12-23",
       "et": "18:00",
@@ -1204,19 +983,6 @@
       "ticketChannel": null
     },
     {
-      "id": "2026-12-23-stanford-oregon-state",
-      "date": "2026-12-23",
-      "et": "19:30",
-      "away": "stanford",
-      "home": "oregon-state",
-      "network": "CW",
-      "site": "vs",
-      "place": "San Diego",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
       "id": "2026-12-23-idaho-arizona-state",
       "date": "2026-12-23",
       "et": "20:00",
@@ -1226,45 +992,6 @@
       "site": "at",
       "place": null,
       "league": "cbb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-23-liberty-new-mexico",
-      "date": "2026-12-23",
-      "et": "21:00",
-      "away": "liberty",
-      "home": "new-mexico",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Frisco",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-24-wyoming-tulane",
-      "date": "2026-12-24",
-      "et": "14:30",
-      "away": "wyoming",
-      "home": "tulane",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Albuquerque",
-      "league": "cfb",
-      "phx": null,
-      "ticketChannel": null
-    },
-    {
-      "id": "2026-12-24-san-diego-state-unlv",
-      "date": "2026-12-24",
-      "et": "19:00",
-      "away": "san-diego-state",
-      "home": "unlv",
-      "network": "ESPN",
-      "site": "vs",
-      "place": "Honolulu",
-      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -3309,8 +3036,5 @@
       "phx": null,
       "ticketChannel": null
     }
-  ],
-  "racingPulled": "2026-12-22T13:15Z",
-  "cbbPulled": "2026-12-22T13:15Z",
-  "nhlPulled": "2026-12-22T13:15Z"
+  ]
 }
