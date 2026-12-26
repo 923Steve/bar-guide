@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 
 from pull_week import ET, SLATE_PATH, get, load_old, load_team_ids, parse_event
 
-DAYS = 9
+DAYS = 7
 BASE = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
 
 
@@ -49,6 +49,11 @@ def main() -> int:
                 continue
             seen.add(row["id"])
             cbb.append(row)
+
+    # Drop any CBB game whose date is before today, so the board stays a rolling
+    # "today + this week" window even across refreshes.
+    today_iso = today.isoformat()
+    cbb = [g for g in cbb if g.get("date", "") >= today_iso]
 
     keep = [g for g in load_old() if g.get("league") != "cbb"]
     games = keep + cbb
