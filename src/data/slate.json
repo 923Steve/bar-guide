@@ -1,10 +1,36 @@
 {
-  "note": "CFB week 1 / NFL week 1 / ESPN",
-  "year": 2027,
+  "note": "CFB bowls / NFL week 17 / ESPN",
+  "year": 2026,
   "cfbWeek": 1,
-  "nflWeek": 1,
-  "pulled": "2027-01-01T13:15Z",
+  "nflWeek": 17,
+  "pulled": "2027-01-02T02:57Z",
   "games": [
+    {
+      "id": "2026-12-31-ravens-bengals",
+      "date": "2026-12-31",
+      "et": "20:15",
+      "away": "ravens",
+      "home": "bengals",
+      "network": "Prime",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-01-iowa-notre-dame",
+      "date": "2027-01-01",
+      "et": "12:00",
+      "away": "iowa",
+      "home": "notre-dame",
+      "network": "TNT",
+      "site": "vs",
+      "place": "Arlington",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
     {
       "id": "2027-01-01-florida-panthers-predators",
       "date": "2027-01-01",
@@ -28,6 +54,19 @@
       "site": "at",
       "place": null,
       "league": "nhl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-01-byu-georgia",
+      "date": "2027-01-01",
+      "et": "16:00",
+      "away": "byu",
+      "home": "georgia",
+      "network": "ESPN",
+      "site": "vs",
+      "place": "Atlanta",
+      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -132,6 +171,19 @@
       "site": "at",
       "place": null,
       "league": "cbb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-02-oklahoma-wisconsin",
+      "date": "2027-01-02",
+      "et": "12:00",
+      "away": "oklahoma",
+      "home": "wisconsin",
+      "network": "ABC",
+      "site": "vs",
+      "place": "Orlando",
+      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -578,6 +630,19 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-02-memphis-louisiana-tech",
+      "date": "2027-01-02",
+      "et": "16:00",
+      "away": "memphis",
+      "home": "louisiana-tech",
+      "network": "ESPN",
+      "site": "vs",
+      "place": "Dallas",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-01-02-missouri-arkansas",
       "date": "2027-01-02",
       "et": "16:00",
@@ -617,6 +682,19 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-02-texas-wake-forest",
+      "date": "2027-01-02",
+      "et": "16:00",
+      "away": "texas",
+      "home": "wake-forest",
+      "network": "ABC",
+      "site": "vs",
+      "place": "Pasadena",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-01-02-utah-ucf",
       "date": "2027-01-02",
       "et": "16:00",
@@ -626,6 +704,32 @@
       "site": "at",
       "place": null,
       "league": "cbb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-02-commanders-jaguars",
+      "date": "2027-01-02",
+      "et": "16:30",
+      "away": "commanders",
+      "home": "jaguars",
+      "network": "NBC",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-02-ohio-north-dakota-state",
+      "date": "2027-01-02",
+      "et": "16:30",
+      "away": "ohio",
+      "home": "north-dakota-state",
+      "network": "CW",
+      "site": "vs",
+      "place": "Tucson",
+      "league": "cfb",
       "phx": null,
       "ticketChannel": null
     },
@@ -877,6 +981,19 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-02-iowa-state-lsu",
+      "date": "2027-01-02",
+      "et": "19:30",
+      "away": "iowa-state",
+      "home": "lsu",
+      "network": "ABC",
+      "site": "vs",
+      "place": "Memphis",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-01-02-blackhawks-stars",
       "date": "2027-01-02",
       "et": "20:00",
@@ -886,6 +1003,19 @@
       "site": "at",
       "place": null,
       "league": "nhl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-02-chiefs-chargers",
+      "date": "2027-01-02",
+      "et": "20:00",
+      "away": "chiefs",
+      "home": "chargers",
+      "network": "Peacock",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
       "phx": null,
       "ticketChannel": null
     },
@@ -1072,6 +1202,45 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-03-bills-dolphins",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "bills",
+      "home": "dolphins",
+      "network": "CBS",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-colts-browns",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "colts",
+      "home": "browns",
+      "network": "FOX",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-giants-cowboys",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "giants",
+      "home": "cowboys",
+      "network": "FOX",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-01-03-memphis-usf",
       "date": "2027-01-03",
       "et": "13:00",
@@ -1081,6 +1250,71 @@
       "site": "at",
       "place": null,
       "league": "cbb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-rams-buccaneers",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "rams",
+      "home": "buccaneers",
+      "network": "FOX",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-saints-falcons",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "saints",
+      "home": "falcons",
+      "network": "FOX",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-seahawks-panthers",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "seahawks",
+      "home": "panthers",
+      "network": "CBS",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-steelers-titans",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "steelers",
+      "home": "titans",
+      "network": "CBS",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-vikings-jets",
+      "date": "2027-01-03",
+      "et": "13:00",
+      "away": "vikings",
+      "home": "jets",
+      "network": "CBS",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
       "phx": null,
       "ticketChannel": null
     },
@@ -1163,6 +1397,45 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-03-raiders-cardinals",
+      "date": "2027-01-03",
+      "et": "16:05",
+      "away": "raiders",
+      "home": "cardinals",
+      "network": "CBS",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-eagles-49ers",
+      "date": "2027-01-03",
+      "et": "16:25",
+      "away": "eagles",
+      "home": "49ers",
+      "network": "FOX",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-03-lions-bears",
+      "date": "2027-01-03",
+      "et": "16:25",
+      "away": "lions",
+      "home": "bears",
+      "network": "FOX",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-01-03-rice-tulane",
       "date": "2027-01-03",
       "et": "17:00",
@@ -1241,6 +1514,19 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-03-broncos-patriots",
+      "date": "2027-01-03",
+      "et": "20:20",
+      "away": "broncos",
+      "home": "patriots",
+      "network": "NBC",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-01-04-blackhawks-canadiens",
       "date": "2027-01-04",
       "et": "19:30",
@@ -1289,6 +1575,19 @@
       "site": "at",
       "place": null,
       "league": "nhl",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-04-texans-packers",
+      "date": "2027-01-04",
+      "et": "20:15",
+      "away": "texans",
+      "home": "packers",
+      "network": "ESPN",
+      "site": "at",
+      "place": null,
+      "league": "nfl",
       "phx": null,
       "ticketChannel": null
     },
@@ -2658,6 +2957,45 @@
       "ticketChannel": null
     },
     {
+      "id": "2027-01-11-south-dakota-state-montana-st",
+      "date": "2027-01-11",
+      "et": "19:30",
+      "away": "south-dakota-state",
+      "home": "montana-st",
+      "network": "ESPN",
+      "site": "vs",
+      "place": "Nashville",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-14-tbd-georgia",
+      "date": "2027-01-14",
+      "et": "19:30",
+      "away": "tbd",
+      "home": "georgia",
+      "network": "TNT",
+      "site": "vs",
+      "place": "Miami Gardens",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
+      "id": "2027-01-15-notre-dame-utah",
+      "date": "2027-01-15",
+      "et": "19:30",
+      "away": "notre-dame",
+      "home": "utah",
+      "network": "ESPN",
+      "site": "vs",
+      "place": "New Orleans",
+      "league": "cfb",
+      "phx": null,
+      "ticketChannel": null
+    },
+    {
       "id": "2027-02-13-nascar-cup-wheatley-vodka-clash",
       "date": "2027-02-13",
       "et": "20:00",
@@ -2762,8 +3100,5 @@
       "phx": null,
       "ticketChannel": null
     }
-  ],
-  "racingPulled": "2027-01-01T13:15Z",
-  "cbbPulled": "2027-01-01T13:15Z",
-  "nhlPulled": "2027-01-01T13:15Z"
+  ]
 }

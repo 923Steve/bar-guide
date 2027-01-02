@@ -571,15 +571,36 @@ def load_old() -> list[dict]:
         return []
 
 
+def season_year(kind: str, fallback: int) -> int:
+    """ESPN's season year for a sport, which lags the calendar year in January.
+
+    The 2026 CFB/NFL season runs into late January 2027, so ``today.year`` (2027)
+    is wrong during bowl season / the NFL playoffs. ESPN's own ``season.year`` is
+    authoritative. Fall back to the calendar year when the field is missing.
+    """
+    try:
+        data = scoreboard(kind, fallback, 1)
+        leagues = data.get("leagues") or []
+        season = (leagues[0].get("season") if leagues else None) or {}
+        year = season.get("year")
+        if isinstance(year, int) and 2000 <= year <= 2100:
+            return year
+    except Exception:
+        pass
+    return fallback
+
+
 def main() -> int:
     today = datetime.now(timezone.utc).astimezone(ET).date()
     p = argparse.ArgumentParser(description="Pull CFB + NFL slate from ESPN")
-    p.add_argument("--year", type=int, default=today.year)
+    p.add_argument("--year", type=int, default=None)
     p.add_argument("--cfb-week", type=int)
     p.add_argument("--nfl-week", type=int)
     p.add_argument("--week", type=int, help="Set both CFB and NFL week")
     args = p.parse_args()
-    year = args.year
+    # 2027-01: ESPN's CFB/NFL season is still 2026 (the season runs into late
+    # January). Use ESPN's own season year unless the caller pins --year.
+    year = args.year or season_year("cfb", today.year)
     cfb_type = 2
     if args.week:
         cfb_week = nfl_week = args.week
